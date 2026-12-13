@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import Pictogram from "../components/Pictogram.astro";
 import Technos from "../components/Technos.astro";
 import { Image } from "astro:assets";
 import { spiralLayout, spiralPath, type SpiralOptions } from "../lib/spiral";
@@ -86,23 +87,18 @@ const galaxyIdle = `${technos.length} technos`;
         </article>
       ))}
     </section>
-    <section class="wrap also">
+    <section class="wrap skills" id="competences">
       <header class="section-head">
         <h2 data-split>Mes compétences</h2>
         <span class="rule" data-reveal="rule"></span>
       </header>
-      <ul class="also-list">
-        {skills.map((skill, index) => (
-          <li
-            data-reveal="scale"
-            style={`--d: ${index * 55}ms; --tilt: ${index % 2 ? 2 : -2}deg`}
-          >
-            <span class="also-chip">
-              <span class="disc">
-                <Image src={skill.data.image} alt="" width={96} height={96} />
-              </span>
-              <span>{skill.data.name}</span>
+      <ul class="skill-list">
+        {skills.map(({ data }, index) => (
+          <li data-reveal="fade" style={`--d: ${(index % 4) * 55}ms`}>
+            <span class="skill-icon">
+              <Pictogram name={data.icon} />
             </span>
+            <span>{data.name}</span>
           </li>
         ))}
       </ul>
@@ -189,47 +185,77 @@ const galaxyIdle = `${technos.length} technos`;
     }
   }
 
-  .also {
+  .skills {
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
     margin-bottom: clamp(4rem, 9vw, 8rem);
   }
 
-  .also-list {
+  .skill-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 2.8vw, 3rem);
+  }
+
+  .skill-list li {
     display: flex;
-    flex-wrap: wrap;
-    gap: clamp(0.6rem, 1.4vw, 1rem);
-  }
-
-  .also-chip {
-    display: inline-flex;
+    gap: clamp(0.75rem, 1.1vw, 1rem);
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.4rem 1.4rem 0.4rem 0.4rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: rgba(2, 14, 26, 0.6);
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(1rem, 1.8vw, 1.6rem);
     font-family: var(--font-display);
-    font-size: clamp(1.05rem, 0.7vw + 0.9rem, 1.45rem);
-    line-height: 1.1;
-    transition:
-      rotate 0.5s var(--ease-spring),
-      border-color 0.3s ease,
-      color 0.3s ease;
+    font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
-  .also-chip:hover {
-    rotate: var(--tilt);
-    border-color: var(--mint);
-    color: var(--mint);
+  .skill-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    position: relative;
+    width: 1.85em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: clamp(1.85rem, 2.4vw, 2.2rem);
+    color: var(--foam);
+    background: radial-gradient(circle, #0b3645, #031929);
+    border: 1px solid rgb(29 200 205 / 30%);
   }
 
-  .also-list .disc {
-    width: 3rem;
+  .skill-icon::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid transparent;
+    border-top-color: var(--mint);
+    rotate: 35deg;
   }
 
-  .also-list :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .skill-icon::before {
+      transition: rotate 0.8s var(--ease-out);
+    }
+    .skill-list li:hover .skill-icon::before {
+      rotate: 215deg;
+    }
+  }
+
+  @media (max-width: 67rem) {
+    .skill-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .skill-list {
+      column-gap: 1rem;
+    }
+    .skill-list li {
+      flex-direction: column;
+      text-align: center;
+      font-size: 1.05rem;
+    }
   }
 
   /* --------------------------------------------------------------- galaxie */

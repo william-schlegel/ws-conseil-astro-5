@@ -1,0 +1,25 @@
+---
+import { pictograms, type PictogramName } from "../lib/pictograms";
+
+interface Props {
+  name: PictogramName;
+}
+
+const { outline, accent } = pictograms[Astro.props.name];
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 32 32"
+  width="1em"
+  height="1em"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.85"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d={outline}></path>
+  <path d={accent} stroke="var(--icon-accent, var(--mint))"></path>
+</svg>

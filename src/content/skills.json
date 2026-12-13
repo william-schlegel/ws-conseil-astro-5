@@ -1,107 +1,98 @@
 [
   {
     "id": "skill-rm",
-    "image": "../assets/images/skill-rm.png",
     "name": "Réalité mixte",
-    "order": 80
+    "order": 80,
+    "icon": "mixed"
   },
   {
     "id": "skill-innovation",
-    "animation": "innovation",
-    "image": "../assets/images/skill-innovation.png",
     "name": "Innovation",
     "order": 40,
-    "svg": "innovation"
+    "icon": "bulb"
   },
   {
     "id": "skill-blockchain",
-    "image": "../assets/images/skill-blockchain.png",
     "name": "Blockchain",
-    "order": 120
+    "order": 120,
+    "icon": "chain"
   },
   {
     "id": "skill-nextjs",
-    "image": "../assets/images/tech-next.png",
-    "name": "NextJS",
-    "order": 150
+    "name": "Next.js",
+    "order": 150,
+    "icon": "next"
   },
   {
     "id": "skill-iot",
-    "image": "../assets/images/skill-iot.png",
     "name": "Objets connectés",
-    "order": 90
+    "order": 90,
+    "icon": "sensor"
   },
   {
     "id": "skill-gatsby",
-    "image": "../assets/images/skill-gatsby.png",
-    "name": "Gatsby/GraphQL",
-    "order": 140
+    "name": "Gatsby et GraphQL",
+    "order": 140,
+    "icon": "graph"
   },
   {
     "id": "skill-archi",
-    "image": "../assets/images/role-cto.png",
     "name": "Architecture logicielle",
-    "order": 20
+    "order": 20,
+    "icon": "layers"
   },
   {
     "id": "skill-direction",
-    "animation": "team-management",
-    "image": "../assets/images/role-manager.png",
-    "name": "Direction d'équipe",
+    "name": "Direction d’équipe",
     "order": 50,
-    "svg": "direction"
+    "icon": "team"
   },
   {
     "id": "skill-gamedesign",
-    "image": "../assets/images/skill-gamedesign.png",
-    "name": "Design jeux vidéos",
-    "order": 100
+    "name": "Conception de jeux vidéo",
+    "order": 100,
+    "icon": "gamepad"
   },
   {
     "id": "skill-react",
-    "image": "../assets/images/tech-react.png",
-    "name": "Développement React/React Native",
-    "order": 130
+    "name": "React et React Native",
+    "order": 130,
+    "icon": "atom"
   },
   {
     "id": "skill-entreprenership",
-    "image": "../assets/images/role-founder.png",
     "name": "Entrepreneuriat",
-    "order": 10
+    "order": 10,
+    "icon": "sail"
   },
   {
     "id": "skill-vr",
-    "image": "../assets/images/skill-vr.png",
     "name": "Réalité virtuelle",
-    "order": 60
+    "order": 60,
+    "icon": "headset"
   },
   {
     "id": "skill-astro",
-    "image": "../assets/images/tech-astro.png",
     "name": "Astro",
-    "order": 160
+    "order": 160,
+    "icon": "astro"
   },
-
   {
     "id": "skill-moa",
-    "image": "../assets/images/role-moa.png",
-    "name": "Maîtrise d'ouvrage",
-    "order": 110
+    "name": "Maîtrise d’ouvrage",
+    "order": 110,
+    "icon": "brief"
   },
   {
     "id": "skill-ar",
-    "animation": "realite-augmentee",
-    "image": "../assets/images/skill-ar.png",
     "name": "Réalité augmentée",
     "order": 70,
-    "svg": "ar"
+    "icon": "augmented"
   },
   {
     "id": "skill-peerprog",
-    "animation": "pair-programming",
-    "image": "../assets/images/skill-peerprog.png",
     "name": "Projets SaaS",
     "order": 30,
-    "svg": "saas"
+    "icon": "cloud"
   }
 ]

@@ -1,12 +1,15 @@
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection, reference } from "astro:content";
+import { pictograms, type PictogramName } from "./lib/pictograms";
+
+const icon = z.enum(Object.keys(pictograms) as PictogramName[]);
 
 const roleCollection = defineCollection({
   loader: file("src/content/roles.json"),
-  schema:({image})=> z.object({
+  schema: z.object({
     id: z.string(),
-    image: image(),
+    icon,
     name: z.string(),
   }),
 });
@@ -43,13 +46,11 @@ const technoCollection = defineCollection({
 
 const skillCollection = defineCollection({
   loader: file("src/content/skills.json"),
-  schema: ({image})=>z.object({
+  schema: z.object({
     id: z.string(),
-    image: image(),
+    icon,
     name: z.string(),
     order: z.number().optional().default(0),
-    animation: z.string().optional(),
-    svg: z.string().optional(),
   }),
 });
 

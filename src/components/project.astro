@@ -11,6 +11,7 @@ import {
   projectTitleTransitionName,
 } from "../lib/projectTransitions";
 import { displayDate } from "../lib/utils";
+import Pictogram from "./Pictogram.astro";
 import Technos from "./Technos.astro";
 import { Image } from "astro:assets";
 
@@ -103,13 +104,8 @@ const running = !project.data.endDate;
           <ul class="fiche-roles">
             {roles.map((role) => (
               <li>
-                <span class="disc">
-                  <Image
-                    src={role.data.image}
-                    alt=""
-                    height={64}
-                    width={64}
-                  />
+                <span class="role-icon">
+                  <Pictogram name={role.data.icon} />
                 </span>
                 <span>{role.data.name}</span>
               </li>
@@ -261,8 +257,7 @@ const running = !project.data.endDate;
     padding: 0.5rem;
   }
 
-  .fiche-client :global(img),
-  .fiche-roles :global(img) {
+  .fiche-client :global(img) {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -286,7 +281,7 @@ const running = !project.data.endDate;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.2rem 0.95rem 0.2rem 0.2rem;
+    padding: 0.42rem 0.9rem 0.42rem 0.65rem;
     border-radius: 999px;
     background: var(--mint);
     color: var(--navy);
@@ -295,9 +290,10 @@ const running = !project.data.endDate;
     line-height: 1;
   }
 
-  .fiche-roles .disc {
-    width: 2.1rem;
-    box-shadow: none;
+  .role-icon {
+    display: flex;
+    font-size: 1.5rem;
+    --icon-accent: #00564f;
   }
 
   /* --- contenu --- */
