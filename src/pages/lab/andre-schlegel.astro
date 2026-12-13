@@ -1,0 +1,191 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import crew from "../../assets/images/andre-schlegel-equipage.jpg";
+
+const article =
+  "https://www.linkedin.com/pulse/ordinary-heroes-extraordinary-times-from-family-agentic-schlegel-2fx0e";
+---
+
+<Layout
+  title="André Schlegel · Des archives familiales aux agents IA — WS Conseil"
+  description="Pour raconter la vie de mon grand-père, j’ai confié le développement du site à des agents IA. Voici comment j’ai préparé leur travail et évalué le résultat."
+  image={crew.src}
+>
+  <main>
+    <article>
+      <header class="wrap">
+        <a class="mono back" href="/lab">
+          <span aria-hidden="true">←</span> Le Lab
+        </a>
+        <h1>
+          Raconter la vie de <em>mon grand-père</em>
+        </h1>
+        <p class="lead">
+          André Schlegel est mort avant ma naissance. Je n’ai jamais pu lui
+          demander de me raconter ses années d’aviateur pendant la Seconde
+          Guerre mondiale. C’est par le film de mon cousin que j’ai découvert
+          une partie de son histoire.
+        </p>
+      </header>
+
+      <figure class="wrap">
+        <Image
+          src={crew}
+          alt="Photographie en noir et blanc d’un groupe d’aviateurs posant sous leur avion"
+          widths={[480, 800, 1024, 1280]}
+          sizes="(min-width: 70rem) 64rem, 92vw"
+          loading="eager"
+          transition:name="andre-crew"
+        />
+        <figcaption class="mono">
+          Archives familiales · André Schlegel
+        </figcaption>
+      </figure>
+
+      <div class="wrap-narrow prose-chart">
+        <p>
+          Mon cousin avait rassemblé des photos et des documents historiques
+          dans un diaporama PowerPoint. Il en avait ensuite fait un film
+          commenté. J’avais le film et tous les fichiers d’origine.
+        </p>
+        <p>
+          Je voulais qu’on puisse s’arrêter sur une photo, prendre le temps de
+          déchiffrer un document, puis retrouver le fil du récit. Et que
+          quelqu’un qui ne connaît pas notre famille puisse, lui aussi,
+          découvrir le parcours d’André.
+        </p>
+        <p>
+          J’avais commencé à explorer cette idée en début d’année, puis je
+          l’avais mise de côté. En reprenant le projet quelques mois plus tard,
+          je me suis donné une contrainte pour le week-end.
+          <strong>Je ne toucherais pas au code.</strong>
+        </p>
+
+        <h2>Quelques heures à préciser ce que je voulais</h2>
+        <p>
+          J’ai commencé par demander à Fable 5.2 de me poser des questions. Avec
+          la commande <code>/goal</code> et une séance de{" "}
+          <i lang="en">grilling</i>, le modèle m’a poussé à préciser mes choix.
+          Nous avons passé en revue le contenu, le parcours de lecture et les
+          points que j’avais laissés dans le flou.
+        </p>
+        <p>
+          Au bout de quelques heures, j’avais un cahier des charges détaillé.
+          C’était le moment de vérifier que j’avais bien expliqué ce que le site
+          devait permettre de faire. Pendant la nuit, je ne serais pas là pour
+          répondre aux questions.
+        </p>
+
+        <h2>Six heures de développement pendant mon sommeil</h2>
+        <p>
+          J’ai lancé les agents, puis je suis allé me coucher. Pendant environ
+          six heures, ils ont développé le site sans intervention de ma part.
+        </p>
+        <p>
+          Pour donner une forme écrite au récit, un agent a transcrit la
+          narration du film de mon cousin. Cette transcription m’a donné la
+          trame du récit, et j’ai retrouvé dans le diaporama les photos et les
+          documents qui l’illustraient.
+        </p>
+        <p>
+          J’ai aussi créé, à partir de descriptions, des modèles 3D des avions
+          qu’André avait pilotés. On peut ainsi regarder sous plusieurs angles
+          les appareils que l’on découvre sur les photos.
+        </p>
+
+        <h2>Le dimanche, deux itérations pour valider le site</h2>
+        <p>
+          Pour évaluer le travail des agents, je me suis concentré sur les
+          preuves de fonctionnement qu’ils avaient produites. Sur un site comme
+          celui-ci, un bon test consiste par exemple à quitter le récit pour
+          examiner une archive, puis à reprendre sa lecture sans perdre le fil.
+        </p>
+        <p>
+          J’ai demandé à deux autres modèles, Sol 6.2 et Grok 4.7, de porter un
+          regard critique sur le résultat. Le dimanche, j’ai piloté deux
+          dernières séries de corrections. À la fin du week-end,
+          <a href="https://andre-schlegel.com/">le site était en ligne</a>. Je
+          n’avais écrit aucune ligne de code.
+        </p>
+
+        <h2>Ce que j’en retiens pour une équipe</h2>
+        <p>
+          Avant de confier une tâche à un agent, je poserais deux questions à
+          l’équipe. Qu’est-ce que la personne qui utilisera le produit doit
+          pouvoir faire ? Que voulons-nous voir à la fin pour décider si le
+          travail est terminé ?
+        </p>
+        <p>
+          Ces six heures d’autonomie ont été possibles parce que j’avais pris le
+          temps de préciser mon intention. La décision de publier, elle,
+          m’appartenait. Il s’agissait de partager avec d’autres une histoire
+          que mon grand-père n’a jamais pu me raconter.
+        </p>
+      </div>
+
+      <footer class="wrap-narrow">
+        <a class="btn btn--primary" href="https://andre-schlegel.com/">
+          Découvrir le site hommage <span aria-hidden="true">↗</span>
+        </a>
+        <a class="link-arrow" href={article} hreflang="en">
+          L’article original sur LinkedIn (en anglais){" "}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  header,
+  figure {
+    max-width: 64rem;
+  }
+  .back {
+    color: var(--mint);
+    display: inline-flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .back:hover {
+    text-decoration: underline;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 6.8vw, 6.4rem);
+    margin-block: 1.5rem;
+  }
+  .lead {
+    max-width: 62ch;
+  }
+  figure {
+    margin-block: clamp(2rem, 5vw, 4rem);
+  }
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  figcaption {
+    margin-top: 1rem;
+  }
+  .prose-chart,
+  footer {
+    max-width: 44rem;
+  }
+  .prose-chart h2 {
+    margin-top: 1.5em;
+  }
+  code {
+    color: var(--mint);
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 2rem;
+  }
+</style>

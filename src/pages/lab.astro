@@ -1,11 +1,13 @@
 ---
+import { Image } from "astro:assets";
+import crew from "../assets/images/andre-schlegel-equipage.jpg";
 import Layout from "../layouts/Layout.astro";
 import { experiments } from "../lib/lab";
 ---
 
 <Layout
   title="Le Lab · IA et développement logiciel — WS Conseil"
-  description="Trois expériences à mener en équipe pour évaluer les agents IA, du mentorat à la mise en production."
+  description="Du site hommage à André Schlegel aux expériences à mener en équipe, comment cadrer et évaluer le travail des agents IA."
 >
   <main class="wrap">
     <header>
@@ -13,13 +15,35 @@ import { experiments } from "../lib/lab";
       <h1>
         Le <em>Lab</em>
       </h1>
-      <p class="lead">
-        Que gagne vraiment une équipe en confiant une tâche à des agents IA ?
-        Voici trois expériences à mener sur un projet, avec une décision à
-        garder entre les mains de l’équipe et des critères pour évaluer le
-        résultat.
-      </p>
     </header>
+    <a class="feature" href="/lab/andre-schlegel">
+      <Image
+        src={crew}
+        alt="Des aviateurs réunis sous leur avion"
+        widths={[400, 720, 960, 1280]}
+        sizes="(min-width: 54rem) 48vw, 92vw"
+        loading="eager"
+        transition:name="andre-crew"
+      />
+      <div>
+        <p class="mono">Retour d’expérience · Novembre 2026</p>
+        <h2>
+          Un site pour raconter la vie de <em>mon grand-père</em>
+        </h2>
+        <p>
+          À partir du film de mon cousin et de nos archives familiales, j’ai
+          créé un site consacré à André Schlegel. J’ai confié le code aux
+          agents IA. Comment leur expliquer ce que je voulais transmettre ?
+        </p>
+        <span class="link-arrow">
+          Lire le récit <span aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
+
+    <h2>
+      Trois expériences <em>à mener en équipe</em>
+    </h2>
     <nav aria-label="Expériences">
       {experiments.map(({ id, topic }, i) => (
         <a href={`#${id}`}>
@@ -76,8 +100,32 @@ import { experiments } from "../lib/lab";
 </Layout>
 
 <style>
-  header {
-    max-width: 46rem;
+  .feature {
+    display: grid;
+    gap: 1.75rem 5%;
+    align-items: center;
+    margin-block: clamp(2rem, 4vw, 3.5rem) clamp(4rem, 8vw, 7rem);
+  }
+  .feature :global(img) {
+    border-radius: var(--radius);
+    width: 100%;
+    height: auto;
+  }
+  .feature h2 {
+    font-size: clamp(2rem, 3.8vw, 3.7rem);
+  }
+  .feature h2 + p {
+    color: #c9dce6;
+    margin-block: 1.25rem;
+    max-width: 58ch;
+  }
+  .feature:is(:hover, :focus-visible) .link-arrow {
+    color: var(--mint);
+  }
+  @media (min-width: 54rem) {
+    .feature {
+      grid-template-columns: 50% 1fr;
+    }
   }
   h1,
   .lead,
