@@ -1,42 +1,42 @@
 [
   {
     "id": "role-ceo",
-    "image": "../assets/images/role-ceo.png",
-    "name": "CEO"
+    "name": "CEO",
+    "icon": "compass"
   },
   {
     "id": "role-founder",
-    "image": "../assets/images/role-founder.png",
-    "name": "Fondateur"
+    "name": "Fondateur",
+    "icon": "sail"
   },
   {
     "id": "role-manager",
-    "image": "../assets/images/role-manager.png",
-    "name": "Direction d'équipe"
+    "name": "Direction d’équipe",
+    "icon": "team"
   },
   {
     "id": "role-invester",
-    "image": "../assets/images/role-invester.png",
-    "name": "Investisseur"
+    "name": "Investisseur",
+    "icon": "growth"
   },
   {
     "id": "role-moa",
-    "image": "../assets/images/role-moa.png",
-    "name": "Maîtrise d'ouvrage"
+    "name": "Maîtrise d’ouvrage",
+    "icon": "brief"
   },
   {
     "id": "role-lecturer",
-    "image": "../assets/images/role-lecturer.png",
-    "name": "Enseignant"
+    "name": "Enseignant",
+    "icon": "teaching"
   },
   {
     "id": "role-cto",
-    "image": "../assets/images/role-cto.png",
-    "name": "CTO"
+    "name": "CTO",
+    "icon": "layers"
   },
   {
     "id": "role-moe",
-    "image": "../assets/images/role-moe.png",
-    "name": "Développement / Maîtrise d'oeuvre"
+    "name": "Développement / Maîtrise d’œuvre",
+    "icon": "code"
   }
 ]

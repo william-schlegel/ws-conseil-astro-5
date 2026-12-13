@@ -1,7 +1,15 @@
 @import "@fontsource-variable/fraunces/opsz.css";
 @import "@fontsource-variable/fraunces/opsz-italic.css";
-@import "@fontsource-variable/kumbh-sans/wght.css";
 @import "@fontsource-variable/martian-mono/wdth.css";
+
+/* Les flèches utilisent la police de secours du système. */
+@font-face {
+  font-family: "Kumbh Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/kumbh-sans/files/kumbh-sans-latin-wght-normal.woff2") format("woff2");
+}
 
 @tailwind base;
 @tailwind components;
@@ -68,6 +76,7 @@
     -webkit-font-smoothing: antialiased;
     scrollbar-color: rgba(44, 221, 155, 0.45) transparent;
     scrollbar-width: thin;
+    scroll-padding-bottom: calc(var(--dock-h) + 1rem + env(safe-area-inset-bottom, 0px));
   }
 
   body {
@@ -815,7 +824,7 @@ html.js [data-split].is-in .wi {
 }
 
 ::view-transition-group(*) {
-  animation-duration: 0.75s;
+  animation-duration: 0.44s;
   animation-timing-function: var(--ease-out);
 }
 
@@ -882,7 +891,7 @@ html.js [data-split].is-in .wi {
    en phase avec l'anneau dessiné par le shader. */
 html[data-astro-transition]::view-transition-old(root),
 html[data-astro-transition]::view-transition-new(root) {
-  animation: vt-hold 0.95s linear both !important;
+  animation: vt-hold 0.48s linear both !important;
   mix-blend-mode: normal;
 }
 
@@ -941,8 +950,8 @@ html.vt-filter::view-transition-group(*) {
 }
 
 ::view-transition-new(.vt-text) {
-  animation-delay: 0.16s;
-  animation-duration: 0.5s;
+  animation-delay: 0.1s;
+  animation-duration: 0.32s;
 }
 
 ::view-transition-group(.vt-image) {
@@ -967,6 +976,8 @@ html.vt-filter::view-transition-group(*) {
 /* -------------------------------------------------- mouvement réduit */
 
 @media (prefers-reduced-motion: reduce) {
+  #chart canvas { transition: none; }
+
   html.js [data-reveal],
   html.js [data-split] .wi {
     opacity: 1 !important;

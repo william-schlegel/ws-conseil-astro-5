@@ -43,11 +43,12 @@ const running = !project.endDate;
         project.heroImage && (
           <Image
             class="pcard-img"
+            data-contain={project.heroImage.width < project.heroImage.height * 1.1}
             data-vt="image"
             src={project.heroImage}
-            alt="Image principale du projet"
+            alt={project.heroImageAlt || project.name}
             widths={[480, 800, 1200]}
-            sizes="(min-width: 1024px) 42vw, 92vw"
+            sizes="(min-width: 1440px) 420px, (min-width: 1200px) 30vw, (min-width: 900px) 44vw, 92vw"
           />
         )
       }
@@ -173,6 +174,10 @@ const running = !project.endDate;
     object-fit: cover;
     view-transition-class: vt-image;
     transition: scale 1.4s var(--ease-out);
+  }
+
+  .pcard-media :global(.pcard-img[data-contain="true"]) {
+    object-fit: contain;
   }
 
   .pcard-inner:hover :global(.pcard-img) {

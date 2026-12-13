@@ -1,7 +1,7 @@
 ---
-brief: "Applications interactives pour la télévision avec HbbTV"
+brief: "Avec Gamific.tv, la chaîne lançait le jeu à l’antenne et chaque spectateur utilisait son téléphone comme manette."
 heroImage: "../../assets/images/gamific-hero.png"
-heroImageAlt: "poster de présentation gamific.tv"
+heroImageAlt: "Affiche de Gamific.tv réunissant téléviseur, ordinateur, tablette et téléphone"
 name: "Gamific.tv"
 running: false
 slug: "gamific-tv"
@@ -14,10 +14,16 @@ categories:
   - "cat-saas"
 ---
 
-Projet de startup proposant des jeux interactifs sur la télévision.
+Une émission commence. La chaîne propose un jeu à l’écran. Chacun sort son téléphone et peut participer depuis le canapé. C’est l’expérience que nous cherchions à créer chez Gamific.tv.
 
-La technologie utilisée était HbbTV, un standard permettant d'afficher sur les écrans de télévision des contenus personnalisés. L'idée était de coupler cela à des applications mobiles pour utiliser son smartphone comme manette de jeu ou comme terminal pour piloter ce qui se passe à l'écran.
+## Qui donne le départ ?
 
-L'application était embarquée avec le programme de télévision, et donc pilotée par la chaîne.
+Nous avions choisi **HbbTV**, un standard qui permet d’associer une application interactive à un programme de télévision. La chaîne gardait la main sur ce qui apparaissait à l’écran et sur le moment où le jeu commençait. Le téléphone servait de manette individuelle.
 
-La complexité d'adoption avait été sous évaluée, et même si les chaînes de télévision étaient intéressées le déploiement de solutions était bien trop complexe.
+Cette répartition avait une conséquence directe pour nous. Chaque lancement dépendait de l’intégration du jeu dans la chaîne de diffusion du programme.
+
+## Ce que nous avions sous-estimé
+
+En tant que cofondateur et dirigeant, j’ai vu l’écart entre l’intérêt des chaînes pour une démonstration et le travail nécessaire pour la diffuser à l’antenne. Nous avions sous-estimé cette étape, qui a freiné le déploiement.
+
+J’ai ensuite repris l’idée de l’écran partagé dans un autre lieu avec [Skrnz, un projet de jeu collectif au cinéma](/project/skrnz).

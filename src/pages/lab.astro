@@ -1,0 +1,205 @@
+---
+import { Image } from "astro:assets";
+import crew from "../assets/images/andre-schlegel-equipage.jpg";
+import Layout from "../layouts/Layout.astro";
+import { experiments } from "../lib/lab";
+---
+
+<Layout
+  title="Le Lab · IA et développement logiciel — WS Conseil"
+  description="Du site hommage à André Schlegel aux expériences à mener en équipe, comment cadrer et évaluer le travail des agents IA."
+>
+  <main class="wrap">
+    <header>
+      <p class="mono eyebrow">IA et développement logiciel</p>
+      <h1>
+        Le <em>Lab</em>
+      </h1>
+    </header>
+    <a class="feature" href="/lab/andre-schlegel">
+      <Image
+        src={crew}
+        alt="Des aviateurs réunis sous leur avion"
+        widths={[400, 720, 960, 1280]}
+        sizes="(min-width: 54rem) 48vw, 92vw"
+        loading="eager"
+        transition:name="andre-crew"
+      />
+      <div>
+        <p class="mono">Retour d’expérience · Novembre 2026</p>
+        <h2>
+          Un site pour raconter la vie de <em>mon grand-père</em>
+        </h2>
+        <p>
+          À partir du film de mon cousin et de nos archives familiales, j’ai
+          créé un site consacré à André Schlegel. J’ai confié le code aux
+          agents IA. Comment leur expliquer ce que je voulais transmettre ?
+        </p>
+        <span class="link-arrow">
+          Lire le récit <span aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
+
+    <h2>
+      Trois expériences <em>à mener en équipe</em>
+    </h2>
+    <nav aria-label="Expériences">
+      {experiments.map(({ id, topic }, i) => (
+        <a href={`#${id}`}>
+          <span class="mono">0{i + 1}</span> {topic}
+        </a>
+      ))}
+    </nav>
+    {experiments.map(
+      ({ id, topic, method, question, trial, decision, measure }, i) => (
+        <article id={id} tabindex="-1">
+          <div>
+            <p class="mono">
+              0{i + 1} · {topic}
+            </p>
+            <h2 lang="en">{method}</h2>
+            <p class="lead">{question}</p>
+          </div>
+          <dl>
+            <dt>L’expérience</dt>
+            <dd>{trial}</dd>
+            <dt>Le rôle de l’équipe</dt>
+            <dd>{decision}</dd>
+            <dt>Ce qu’on mesure</dt>
+            <dd>{measure}</dd>
+          </dl>
+        </article>
+      ),
+    )}
+    <aside>
+      <div>
+        <p class="mono eyebrow">Prototype · Intermarché</p>
+        <h2>
+          De la recette au panier, <em>à la voix.</em>
+        </h2>
+        <p>
+          Lors d’un hackathon de deux jours, j’ai développé un assistant avec
+          Gemini pour remplir un panier à partir d’une recette dictée.
+        </p>
+        <a href="/project/application-ecommerce-intermarche" class="link-arrow">
+          Voir le projet et la démo{" "}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+      <a class="btn btn--primary" href="/contact">
+        Parlons de votre équipe{" "}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </aside>
+  </main>
+</Layout>
+
+<style>
+  .feature {
+    display: grid;
+    gap: 1.75rem 5%;
+    align-items: center;
+    margin-block: clamp(2rem, 4vw, 3.5rem) clamp(4rem, 8vw, 7rem);
+  }
+  .feature :global(img) {
+    border-radius: var(--radius);
+    width: 100%;
+    height: auto;
+  }
+  .feature h2 {
+    font-size: clamp(2rem, 3.8vw, 3.7rem);
+  }
+  .feature h2 + p {
+    color: #c9dce6;
+    margin-block: 1.25rem;
+    max-width: 58ch;
+  }
+  .feature:is(:hover, :focus-visible) .link-arrow {
+    color: var(--mint);
+  }
+  @media (min-width: 54rem) {
+    .feature {
+      grid-template-columns: 50% 1fr;
+    }
+  }
+  h1,
+  .lead,
+  aside p {
+    margin-block: 1.5rem;
+  }
+  nav,
+  aside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 3rem;
+    align-items: center;
+  }
+  nav {
+    margin-block: 2rem;
+  }
+  nav a {
+    padding-block: 0.6rem;
+  }
+  nav span {
+    margin-right: 0.4rem;
+  }
+  .mono,
+  nav a:hover,
+  dt {
+    color: var(--mint);
+  }
+  article {
+    display: grid;
+    gap: 1.5rem 8%;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    border-top: 1px solid var(--line-strong);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  article:target {
+    border-color: var(--mint);
+  }
+  h2 {
+    margin-top: 1rem;
+  }
+  .lead {
+    margin-bottom: 0;
+  }
+  dd,
+  aside p {
+    color: #c9dce6;
+    max-width: 60ch;
+  }
+  dt {
+    font: 400 1.6rem/1.2 var(--font-display);
+    margin-bottom: 0.65rem;
+  }
+  dd + dt {
+    margin-top: 1.6rem;
+  }
+  aside {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+  }
+  @media (max-width: 35rem) {
+    nav {
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.96rem;
+    }
+    nav span {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+  }
+  @media (min-width: 54rem) {
+    article {
+      grid-template-columns: 39% 1fr;
+    }
+  }
+</style>

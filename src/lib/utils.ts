@@ -11,10 +11,8 @@ export const displayDate = (dtDeb: string, dtEnd: string | undefined) => {
     month: "long",
     year: "numeric",
   });
-  const running = !dtEnd;
-  const strDeb = formater.format(new Date(dtDeb));
-  const strFin = dtEnd ? `jusqu'à ${formater.format(new Date(dtEnd))}` : "";
-  const strRunning = running ? "et toujours en cours" : "";
-
-  return `Depuis ${strDeb} ${strRunning}${strFin}`;
+  const start = formater.format(parseISO(dtDeb));
+  if (!dtEnd) return `Depuis ${start}`;
+  const end = formater.format(parseISO(dtEnd));
+  return start === end ? start : `${start} – ${end}`;
 };

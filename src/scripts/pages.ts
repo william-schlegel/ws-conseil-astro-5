@@ -142,7 +142,34 @@ function initBurst(chart: ChartApi | null) {
   }, 700);
 }
 
+function initPractices(chart: ChartApi | null) {
+  const section = document.querySelector<HTMLElement>("[data-practices]");
+  const group = section?.querySelector<HTMLElement>('[role="group"]');
+  if (!section || !group) return;
+
+  const buttons = group.querySelectorAll("button");
+  const examples = section.querySelectorAll("article");
+  const show = (button: HTMLButtonElement) => {
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b === button)),
+    );
+    examples.forEach((example) => {
+      example.hidden = example.id !== button.getAttribute("aria-controls");
+    });
+  };
+
+  group.hidden = false;
+  show(buttons[0]);
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      show(button);
+      chart?.pulseSpiral();
+    });
+  });
+}
+
 export function initPages(chart: ChartApi | null) {
+  initPractices(chart);
   initProjectFilter();
   initGalaxy();
   initContact(chart);

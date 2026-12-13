@@ -2,8 +2,6 @@
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import ScriptTitle from "../components/ScriptTitle.astro";
-import titleImage from "../assets/site/projects.svg";
 import { Image } from "astro:assets";
 
 const projetsCol = await getCollection("projetCollection");
@@ -29,16 +27,13 @@ const filters = categoriesCol
   .sort((a, b) => b.count - a.count);
 ---
 
-<Layout title="Projets" description="Tous mes projets">
+<Layout title="Projets · William Schlegel — WS Conseil" description="Mes missions en direction technique, développement logiciel et création de produits.">
   <main>
     <section class="wrap phead">
       <p class="mono eyebrow" data-reveal>
         {projets.length} projets · {clients.length} clients
       </p>
-      <div class="phead-title">
-        <h1 data-split style="--d: 0.1s">Tous mes <em>projets</em></h1>
-        <ScriptTitle src={titleImage} width={700} class="phead-script" />
-      </div>
+      <h1>Tous mes <em>projets</em></h1>
     </section>
 
     <section class="wrap clients">
@@ -136,25 +131,7 @@ const filters = categoriesCol
     margin-bottom: clamp(3.5rem, 9vw, 7rem);
   }
 
-  .phead-title {
-    position: relative;
-    margin-top: 1.5rem;
-    display: grid;
-  }
-
-  .phead-title :global(.phead-script) {
-    justify-self: end;
-    width: min(62vw, 36rem);
-    margin-top: clamp(-4.5rem, -5vw, -1.5rem);
-    margin-right: clamp(0rem, 6vw, 8rem);
-    rotate: -5deg;
-  }
-
-  @media (max-width: 40rem) {
-    .phead-title :global(.phead-script) {
-      margin-top: 0.6rem;
-    }
-  }
+  .phead h1 { margin-top: 1.5rem; }
 
   /* ------------------------------------------------------------- clients */
   .clients {

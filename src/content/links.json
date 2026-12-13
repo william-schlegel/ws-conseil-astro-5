@@ -1,72 +1,47 @@
 [
   {
-    "id": "lnk-stimsop",
-    "title": "Site web de Stimshop",
-    "url": "http://www.stimshop.com"
-  },
-  {
-    "id": "lnk-secumeter",
-    "title": "Secumeter",
-    "url": "http://secumeter.me"
-  },
-  {
     "id": "lnk-fitlink",
-    "title": "Application (beta)",
-    "url": "https://fitlink-indol.vercel.app/"
+    "title": "Essayer la bêta de Fitlink",
+    "url": "https://fitlink-indol.vercel.app/fitlink"
   },
   {
     "id": "lnk-circolab",
-    "title": "Site live",
-    "url": "https://www.circolab.eu"
+    "title": "Explorer le site de Circolab",
+    "url": "https://circolab.eu/"
   },
   {
     "id": "lnk-video-aexdo",
-    "title": "vidéo de démonstration",
+    "title": "Voir la démonstration",
     "url": "https://youtu.be/iMplt00im0M"
   },
   {
-    "id": "lnk-aexdo",
-    "title": "Site Aexdo",
-    "url": "http://aexdo.com"
-  },
-  {
     "id": "lnk-aexdo-app",
-    "title": "Application de démonstration",
-    "url": "http://app.aexdo.com"
+    "title": "Ouvrir Æxdo",
+    "url": "https://app.aexdo.com/"
   },
   {
     "id": "lnk-efrei",
-    "title": "Site de l'école",
-    "url": "https://efrei.fr"
-  },
-  {
-    "id": "lnk-ucheckin",
-    "title": "Accès à la plateforme",
-    "url": "https://ucheck.in"
+    "title": "Découvrir l’Efrei",
+    "url": "https://www.efrei.fr/"
   },
   {
     "id": "lnk-bayam",
-    "title": "Application Bayam",
+    "title": "Ouvrir BayaM",
     "url": "https://app.bayam.tv/"
   },
   {
-    "id": "lnk-cedre",
-    "title": "Cedre Participations",
-    "url": "https://www.euroquity.com/fr/entity/C%C3%A8dre-Participations-7a2662a7-b617-4c08-b958-ea5a5c61b256/"
-  },
-  {
     "id": "lnk-entraide",
-    "title": "Le projet sur Github",
-    "url": "https://github.com/Skrnz/annonce-valmondois"
+    "title": "Voir le code sur GitHub",
+    "url": "https://github.com/william-schlegel/annonce-valmondois"
   },
   {
     "id": "lnk-valmondois",
-    "title": "Le site de Valmondois",
-    "url": "http://valmondois.fr"
+    "title": "Découvrir Valmondois",
+    "url": "https://valmondois.fr/"
   },
   {
     "id": "lnk-intermarche",
-    "title": "Site intermaché",
+    "title": "Visiter le site Intermarché",
     "url": "https://www.intermarche.com"
   }
 ]

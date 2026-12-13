@@ -22,7 +22,7 @@ const erreurMessage = code ? (erreurs[code] ?? "Une erreur est survenue.") : nul
       <div class="contact-copy">
         <h1 data-split style="--d: 0.1s">Contact</h1>
         <p class="lead" data-reveal style="--d: 0.45s">
-          Écrivez-moi via ce formulaire. Je vous répondrai dès que possible.
+          Parlez-moi de votre équipe et du défi que vous voulez relever.
         </p>
         <!-- Ancre de la formation de particules : anneaux sonar -->
         <div class="sonar" data-formation="sonar" aria-hidden="true">
@@ -86,7 +86,7 @@ const erreurMessage = code ? (erreurs[code] ?? "Une erreur est survenue.") : nul
               name="message"
               required
               maxlength="10000"
-              rows="7"
+              rows="5"
               placeholder=" "></textarea>
             <label for="contact-message">Message</label>
             <span class="field-line" aria-hidden="true"></span>
@@ -295,6 +295,20 @@ const erreurMessage = code ? (erreurs[code] ?? "Une erreur est survenue.") : nul
     margin-top: 0.5rem;
     padding: 1.15rem 2.1rem;
     font-size: 1.1rem;
+  }
+
+  @media (max-width: 767px) {
+    /* Laisser le bouton d’envoi accessible même avec le clavier ouvert. */
+    :global(body:has([data-contact-form]) .dock) {
+      position: static;
+      margin-inline: .75rem;
+    }
+    :global(.page:has([data-contact-form])) { order: -1; }
+    main { padding-bottom: 1.5rem; }
+    .contact { gap: 1.5rem; }
+    .contact-form { gap: 1rem; }
+    .field textarea { height: clamp(9rem, 19svh, 13rem); }
+    .contact-submit { scroll-margin-block: 2rem; }
   }
 
   .contact-submit[data-sending] {

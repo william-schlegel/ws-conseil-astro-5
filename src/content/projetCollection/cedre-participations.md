@@ -1,8 +1,8 @@
 ---
-brief: "Fond d'investissement des ingénieurs de l'EFREI"
+brief: "En huit ans, nous avons investi dans une vingtaine de projets via Cèdre Participations, le premier fonds des anciens de l’Efrei."
 heroImage: "../../assets/images/cedre-hero.png"
-heroImageAlt: "Logo Cedre participations et France Angels"
-name: "Cedre Participations"
+heroImageAlt: "Logos de Cèdre Participations et de France Angels"
+name: "Cèdre Participations"
 running: true
 slug: "cedre-participations"
 startDate: "2010-12-01"
@@ -11,14 +11,14 @@ roles:
   - "role-founder"
 categories:
   - "cat-investment"
-links:
-  - "lnk-cedre"
 ---
 
-Création du premier fond d'investissement rattaché à l'école EFREI Paris.
+J’avais l’habitude de défendre mes propres projets d’entreprise. Avec Cèdre Participations, j’ai découvert l’autre côté de la table, celui des investisseurs qui décident ensemble de soutenir un entrepreneur.
 
-C'était à ce moment là un des tout premier fond d'école d'ingénieur, géré par des anciens et sous forme de SIBA
+## Investir entre anciens de l’Efrei
 
-Nous avons pendant 8 ans investi dans une vingtaine de projets, certains sont sortis très positivement ou positivement, d'autres négativement. Il en reste moins de 5 maintenant dont on sort petit à petit.
+Nous avons créé Cèdre Participations en 2010 sous la forme d’une **société d’investissement de business angels**. Les anciens élèves assuraient eux-mêmes la gestion de cette structure commune.
 
-Un second fond Cedre Venture a été monté en remplacement de celui-ci en 2018
+En huit ans, nous avons investi dans une vingtaine de projets. Certaines participations ont été revendues avec de belles plus-values, d’autres à perte. Pour quelques entreprises, nous sommes restés au capital au-delà de ces huit années.
+
+En 2018, un deuxième fonds, Cèdre Venture, a pris le relais pour les nouveaux investissements.

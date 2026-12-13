@@ -43,7 +43,7 @@
     "image": "../assets/images/clt-valmondois.png",
     "name": "Valmondois",
     "order": 20,
-    "url": "http://valmondois.fr"
+    "url": "https://valmondois.fr/"
   },
   {
     "id": "clt-aexdo",
@@ -51,7 +51,7 @@
     "image": "../assets/images/clt-aexdo.png",
     "name": "Aexdo",
     "order": 10,
-    "url": "http://aexdo.com"
+    "url": "https://app.aexdo.com/"
   },
   {
     "id": "clt-circolab",

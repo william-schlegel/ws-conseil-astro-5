@@ -7,11 +7,9 @@ import { Image } from "astro:assets";
 interface Props {
   catId: string;
   experiences: CollectionEntry<"experienceCollection">[];
-  /** numéro d'ordre affiché devant le titre */
-  index?: number;
 }
 
-const { catId, experiences, index = 0 } = Astro.props;
+const { catId, experiences } = Astro.props;
 const category = await getEntry("categoryCollection", catId);
 ---
 

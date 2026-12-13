@@ -1,8 +1,8 @@
 ---
-brief: "Studio de réalité virtuelle et augmentée cofondé en 2017 avec Fabienne Giezendanner : applications professionnelles et jeux, jusqu’à la fermeture face au manque d’adoption du marché pour la VR"
+brief: "Avec Fabienne Giezendanner, j’ai cofondé un studio où les gestes du public pouvaient changer le déroulement d’un film en réalité virtuelle."
 client: "clt-igloo"
-heroImage: "../../assets/images/igloo-hero.jpg"
-heroImageAlt: "Logo IglooSpirit"
+heroImage: "../../assets/images/moi-vr.png"
+heroImageAlt: "William Schlegel équipé d’un casque de réalité virtuelle et de deux manettes"
 name: "IglooSpirit"
 running: false
 slug: "igloospirit"
@@ -16,8 +16,12 @@ categories:
   - "cat-ar"
 ---
 
-IglooSpirit était un studio de développement en **réalité virtuelle** et **réalité augmentée**, cofondé en 2017 avec Fabienne Giezendanner. Nous concevions des expériences immersives sur mesure, du storytelling interactif aux outils métiers.
+Dans un film, c’est le montage qui décide quand on passe à la scène suivante. Avec un casque de réalité virtuelle, que se passe-t-il si le spectateur s’attarde sur un détail ?
 
-L’activité couvrait à la fois des **applications professionnelles** (aide à la vente et retail en VR / 3D, communication autour de séries animées ou de magazines en AR, projet de formation médicale mêlant AR et objets connectés) et des **jeux** ou expériences ludiques en VR et AR, ainsi que des récits immersifs type « film élastique » adaptés au comportement du public.
+Chez IglooSpirit, nous avons exploré le **« film élastique »**, un récit immersif dont le déroulement s’adapte au comportement du public. Cette rencontre entre narration et jeu vidéo était au cœur du studio que nous avons fondé en 2017.
 
-Le studio a dû **cesser son activité** : malgré une offre technique solide, le **marché et les usages grand public** n’ont pas suivi au rythme espéré pour la VR, ce qui a rendu le modèle économique difficile à pérenniser sur la durée.
+## Du récit aux usages professionnels
+
+Pour le commerce, nous avons travaillé sur la présentation de produits en 3D et en réalité virtuelle. Pour des magazines et des séries animées, la réalité augmentée permettait de prolonger l’univers d’une page ou d’un épisode. Nous avons aussi exploré un projet de formation médicale associant réalité augmentée et objets connectés.
+
+En dirigeant le studio, j’ai dû composer avec le rythme d’adoption des casques par le grand public. Les usages se sont développés trop lentement pour soutenir notre modèle économique. Nous avons arrêté l’activité en 2022.
