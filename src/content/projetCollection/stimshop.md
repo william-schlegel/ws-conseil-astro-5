@@ -1,10 +1,10 @@
 ---
-brief: "J’ai créé le service de R&D, recruté et animé l’équipe technique lors du virage industriel de Stimshop."
+brief: "Chez Stimshop, j’ai créé le service de R&D et accompagné l’équipe dans le passage des applications en magasin aux objets connectés pour l’industrie."
 client: "clt-stimshop"
 heroImage: "../../assets/images/stimshop-hero.png"
-heroImageAlt: "téléphone mobile en interaction dans un magasin"
-name: "Stimshop - Wi-Us"
-running: true
+heroImageAlt: "Offre promotionnelle affichée sur un téléphone dans un magasin"
+name: "Stimshop · Wi-Us"
+running: false
 slug: "stimshop-wi-us"
 startDate: "2015-10-01"
 endDate: "2024-10-31"
@@ -16,18 +16,18 @@ roles:
 categories:
   - "cat-saas"
   - "cat-iot"
-links:
-  - "lnk-stimsop"
-  - "lnk-ucheckin"
-  - "lnk-secumeter"
 ---
 
-En 2015, j’ai rejoint Stimshop comme investisseur, puis j’ai pris la direction technique. L’entreprise développait une technologie de communication par ultrasons.
+Au départ, un téléphone pouvait afficher une promotion quand un client passait dans un rayon. Quelques années plus tard, l’un de nos projets permettait à un technicien de mesurer l’épaisseur d’une canalisation. Le point commun entre ces deux usages tenait à notre travail sur les ultrasons.
 
-## Constituer l’équipe
+## Construire l’équipe de R&D
 
-J’ai créé le service de R&D, participé au recrutement et animé l’équipe technique, qui comptait notamment un doctorant.
+J’ai rejoint Stimshop en 2015 comme investisseur, puis j’en ai pris la direction technique. J’ai créé le service de recherche et développement, participé aux recrutements et animé l’équipe, qui comptait notamment un doctorant.
 
-## Accompagner le virage industriel
+Avec le dirigeant, j’ai redéfini la gamme de produits logiciels et matériels pour aborder le marché industriel. Pour l’équipe, cela signifiait suivre le parcours d’une mesure depuis le capteur jusqu’au bureau du client.
 
-Avec le dirigeant, j’ai redéfini la gamme de produits logiciels et matériels. J’ai également développé la [plateforme UcheckIn](/project/plateforme-ucheckin) pour que les clients puissent gérer leurs applications, leurs licences et leurs appareils.
+## Du capteur au suivi des appareils
+
+Pour Orano, j’ai développé [l’application mobile UMIT](/project/umit). Le technicien peut y consulter une mesure, examiner la courbe correspondante et conserver un historique.
+
+Côté client, il fallait aussi pouvoir gérer les appareils, les applications et les personnes qui y avaient accès. C’est le rôle de la [plateforme UcheckIn](/project/plateforme-ucheckin), dont j’ai assuré la refonte.

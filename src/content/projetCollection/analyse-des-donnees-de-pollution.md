@@ -1,8 +1,8 @@
 ---
-brief: "J’ai conçu l’architecture de la plateforme et développé un outil pour visualiser la pollution des sols à différentes profondeurs."
+brief: "Pour Æxdo, j’ai développé une carte interactive qui révèle comment la pollution d’un terrain varie avec la profondeur."
 client: "clt-aexdo"
 heroImage: "../../assets/images/aexdo-hero.png"
-heroImageAlt: "Diagramme de Voronoi représentant les analyses par filière d'élimination"
+heroImageAlt: "Diagramme de Voronoï représentant les analyses par filière d’élimination"
 name: "Analyse des données de pollution"
 running: true
 slug: "analyse-des-donnees-de-pollution"
@@ -18,21 +18,24 @@ technos:
 links:
   - "lnk-video-aexdo"
   - "lnk-aexdo-app"
-  - "lnk-aexdo"
 ---
 
-Les données de pollution récupérées par l'application Aexdo sont exploitées dans cette page.
+Sur un chantier, on connaît la concentration d’un polluant à l’endroit où l’on a prélevé un échantillon. Mais entre deux sondages, que peut-on représenter sur une carte ?
 
-La représentation est entièrement dynamique, en fonction de multiples critères sélectionnés par l'utilisateur qui peut retrouver des informations sur
+## Donner un territoire à chaque sondage
 
-- Les filières d'élimination
-- la lithologie du terrain
-- la présence et la concentration des polluants
+Dans [Æxdo](/project/aexdo), j’ai utilisé un **diagramme de Voronoï**. Chaque point du terrain est rattaché au sondage le plus proche. La frontière entre deux couleurs indique où l’on change de sondage de référence. Elle ne permet pas, à elle seule, de délimiter une zone polluée.
 
-![visualisation Voronoi des parcelles polluées](../../assets/images/aexdo-voronoi.jpg)
+L’utilisateur choisit une profondeur, puis ce qu’il veut étudier. Il peut comparer la nature des couches du sous-sol, la concentration d’un polluant ou les filières d’élimination des terres.
 
-Cette représentation est visible dans des graphiques ou dans des tables pour avoir des données précises
+![Cellules de Voronoï superposées à la vue aérienne du site et tableau des volumes par filière](../../assets/images/aexdo-voronoi.jpg)
 
-![Graphiques des pollutions du sol](../../assets/images/aexdo-graphiques.jpg)
+## Passer de la couleur au chiffre
 
-![Dispersion de la pollution](../../assets/images/aexdo-dispersion.jpg)
+La carte indique où se trouvent les terres d’une filière donnée. Les graphiques permettent d’en apprécier la part dans l’ensemble du chantier. Pour retrouver les volumes précis, l’équipe peut consulter le tableau associé à la même sélection.
+
+![Répartition des terres par filière sous forme de diagramme en anneau et d’histogramme](../../assets/images/aexdo-graphiques.jpg)
+
+Une autre vue permet de suivre un seul polluant. En changeant de profondeur, on peut comparer les zones où sa concentration est la plus élevée.
+
+![Vue de la dispersion d’un polluant avec les zones de concentration superposées au plan](../../assets/images/aexdo-dispersion.jpg)

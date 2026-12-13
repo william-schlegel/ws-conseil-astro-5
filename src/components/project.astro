@@ -58,6 +58,7 @@ const running = !project.data.endDate;
       src={project.data.heroImage}
       alt={project.data.heroImageAlt || project.data.name}
       class="project-hero-img"
+      data-contain={project.data.heroImage.width < project.data.heroImage.height * 1.1}
       widths={[640, 960, 1440]}
       sizes="(min-width: 1024px) 58vw, 92vw"
       loading="eager"
@@ -215,9 +216,13 @@ const running = !project.data.endDate;
   .project-hero :global(.project-hero-img) {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    height: auto;
     view-transition-class: vt-image;
+  }
+
+  .project-hero :global(.project-hero-img[data-contain="true"]) {
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
   }
 
   /* --- fiche --- */
@@ -296,6 +301,17 @@ const running = !project.data.endDate;
   }
 
   /* --- contenu --- */
+  .project-body :global(p:has(> img + img)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 18rem));
+    justify-content: center;
+    gap: clamp(0.75rem, 3vw, 2rem);
+  }
+
+  .project-body :global(p:has(> img + img) > img) {
+    margin: 0;
+  }
+
   .project-links {
     display: flex;
     flex-wrap: wrap;
