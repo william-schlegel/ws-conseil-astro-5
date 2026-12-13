@@ -18,8 +18,8 @@ import { prefersReducedMotion } from "./motion";
  * Le rayon est piloté ici pour que masque et anneau restent en phase.
  */
 
-const SWEEP_MS = 880;
-const NAV_ORDER = ["/", "/projects", "/project", "/skills", "/about", "/contact"];
+const SWEEP_MS = 420;
+const NAV_ORDER = ["/", "/projects", "/project", "/skills", "/lab", "/about", "/contact"];
 
 function navIndex(pathname: string): number {
   const first = "/" + (pathname.split("/").filter(Boolean)[0] ?? "");

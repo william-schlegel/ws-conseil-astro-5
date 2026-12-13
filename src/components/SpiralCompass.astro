@@ -1,0 +1,103 @@
+---
+import { spiralPath } from "../lib/spiral";
+
+const spiral = spiralPath({
+  cx: 250,
+  cy: 250,
+  r0: 5,
+  r1: 191,
+  turns: 3.25,
+  start: -2,
+});
+---
+
+<div class="compass" aria-hidden="true">
+  <div class="formation" data-formation="spiral"></div>
+  <svg viewBox="0 0 500 500" fill="none">
+    <g stroke="currentColor">
+      <circle cx="250" cy="250" r="209" opacity=".3" />
+      <circle cx="250" cy="250" r="226" opacity=".45" />
+      <circle
+        cx="250"
+        cy="250"
+        r="219"
+        stroke-width="5"
+        stroke-dasharray="1 9"
+        pathLength="1200"
+        opacity=".48"
+      />
+      {Array.from({ length: 24 }, (_, i) => (
+        <path d="M250 24v12" transform={`rotate(${i * 15} 250 250)`} />
+      ))}
+    </g>
+    <path d="M250 20l5 17h-10z" fill="var(--mint)" />
+    <g fill="currentColor" text-anchor="middle" dominant-baseline="central">
+      <text x="250" y="9">
+        N
+      </text>
+      <text x="491" y="250">
+        E
+      </text>
+      <text x="250" y="491">
+        S
+      </text>
+      <text x="9" y="250">
+        O
+      </text>
+    </g>
+    <g class="fallback">
+      <defs>
+        <radialGradient id="spiral-color">
+          <stop stop-color="var(--foam)" />
+          <stop offset=".6" stop-color="var(--mint)" />
+          <stop offset="1" stop-color="#418eca" />
+        </radialGradient>
+      </defs>
+      <path
+        d={spiral}
+        stroke="url(#spiral-color)"
+        stroke-linecap="round"
+        stroke-dasharray="0.5 6"
+        stroke-width="3"
+      />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .compass {
+    position: relative;
+    width: min(100%, 41rem, 65svh);
+    aspect-ratio: 1;
+    justify-self: center;
+    color: #8db4c9;
+    font: 12px var(--font-mono);
+    pointer-events: none;
+  }
+
+  .formation {
+    position: absolute;
+    inset: 9%;
+  }
+
+  .fallback {
+    filter: drop-shadow(0 0 5px #46bcff);
+    transition: opacity 0.5s ease;
+  }
+
+  :global(#chart[data-ready]) ~ :global(.page) .fallback {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fallback {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .compass {
+      width: min(68vw, 31svh, 18rem);
+    }
+  }
+</style>

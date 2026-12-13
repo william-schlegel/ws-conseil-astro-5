@@ -8,23 +8,26 @@ const first = "/" + (Astro.url.pathname.split("/").filter(Boolean)[0] ?? "");
 
 const links = [
   {
-    href: "/projects",
-    label: "Tous mes projets",
-    short: "Projets",
-    match: ["/projects", "/project"],
-    icon: "M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z",
-  },
-  {
     href: "/skills",
-    label: "Mes compétences",
-    short: "Compétences",
+    label: "Approche",
     match: ["/skills"],
     icon: "M12 3l2.2 5.4L20 9l-4.4 3.9L17 19l-5-3.1L7 19l1.4-6.1L4 9l5.8-.6z",
   },
   {
+    href: "/projects",
+    label: "Projets",
+    match: ["/projects", "/project"],
+    icon: "M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z",
+  },
+  {
+    href: "/lab",
+    label: "Le Lab",
+    match: ["/lab"],
+    icon: "M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8",
+  },
+  {
     href: "/contact",
-    label: "Contactez-moi",
-    short: "Contact",
+    label: "Contact",
     match: ["/contact"],
     icon: "M3.5 11.5L20 4l-5.5 16-3.2-6.3zM11.3 13.7L20 4",
   },
@@ -36,18 +39,18 @@ const isActive = (match: string[]) => match.includes(first);
   <a
     href="/"
     class="brand"
-    aria-label={`logo du site ${SITE_TITLE} et retour à la home page`}
+    aria-label={`${SITE_TITLE} · William Schlegel · Accueil`}
   >
     <span class="brand-disc">
       <Image src={logoPicto} alt="" width={96} height={96} loading="eager" />
     </span>
     <span class="brand-text">
-      <span class="brand-name">WS Conseil</span>
-      <span class="brand-tag">CTOaaS</span>
+      <span class="brand-name">William Schlegel</span>
+      <span class="brand-tag">WS Conseil</span>
     </span>
   </a>
 
-  <nav class="nav" aria-label="Top menu">
+  <nav class="nav" aria-label="Navigation principale">
     {
       links.map((link) => (
         <a
@@ -65,7 +68,7 @@ const isActive = (match: string[]) => match.includes(first);
   <AboutButton active={first === "/about"} />
 </header>
 
-<nav class="dock" aria-label="menu">
+<nav class="dock" aria-label="Navigation mobile">
   {
     links.map((link) => (
       <a
@@ -88,42 +91,11 @@ const isActive = (match: string[]) => match.includes(first);
           >
             <path d={link.icon} />
           </svg>
-          <span>{link.short}</span>
+          <span>{link.label}</span>
         </span>
       </a>
     ))
   }
-  <a
-    href="/mentions"
-    class="dock-link"
-    aria-current={first === "/mentions" || first === "/credits"
-      ? "page"
-      : undefined}
-  >
-    {
-      (first === "/mentions" || first === "/credits") && (
-        <span class="dock-pill" />
-      )
-    }
-    <span class="dock-label">
-      <svg
-        viewBox="0 0 24 24"
-        width="20"
-        height="20"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="9"></circle>
-        <line x1="12" y1="8" x2="12" y2="16"></line>
-        <line x1="8" y1="12" x2="16" y2="12"></line>
-      </svg>
-      <span>Mentions</span>
-    </span>
-  </a>
 </nav>
 
 <style>
@@ -342,9 +314,17 @@ const isActive = (match: string[]) => match.includes(first);
     }
   }
 
+  @media (min-width: 768px) and (max-width: 980px) {
+    .site-header { grid-template-columns: auto 1fr auto; padding-inline: 1rem; }
+    .nav { justify-self: center; }
+    .nav-link { padding-inline: .75rem; }
+  }
+
   @media (max-width: 420px) {
+    .site-header { gap: .5rem; }
+    .brand { gap: .55rem; }
     .brand-name {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
   }
 </style>

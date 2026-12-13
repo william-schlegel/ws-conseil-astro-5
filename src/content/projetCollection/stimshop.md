@@ -1,5 +1,5 @@
 ---
-brief: "Stimshop développe une technologie de communication par ultrasons"
+brief: "J’ai créé le service de R&D, recruté et animé l’équipe technique lors du virage industriel de Stimshop."
 client: "clt-stimshop"
 heroImage: "../../assets/images/stimshop-hero.png"
 heroImageAlt: "téléphone mobile en interaction dans un magasin"
@@ -22,8 +22,12 @@ links:
   - "lnk-secumeter"
 ---
 
-Je suis entré chez Stimshop fin 2015 comme investisseur business angel. J'y ai rapidement pris un rôle opérationnel en tant que CTO.
+En 2015, j’ai rejoint Stimshop comme investisseur, puis j’ai pris la direction technique. L’entreprise développait une technologie de communication par ultrasons.
 
-J'ai accompagné puis redéfinis et pris en main le développement de la gamme de produits (logiciel et matériel) pour accompagner le pivot stratégique.
+## Constituer l’équipe
 
-J'interviens également dans l'accompagnement stratégique, le recrutement et animation de l’équipe technique dont un doctorant.
+J’ai créé le service de R&D, participé au recrutement et animé l’équipe technique, qui comptait notamment un doctorant.
+
+## Accompagner le virage industriel
+
+Avec le dirigeant, j’ai redéfini la gamme de produits logiciels et matériels. J’ai également développé la [plateforme UcheckIn](/project/plateforme-ucheckin) pour que les clients puissent gérer leurs applications, leurs licences et leurs appareils.

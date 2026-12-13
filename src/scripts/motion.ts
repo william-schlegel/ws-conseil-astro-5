@@ -1,6 +1,6 @@
 /**
  * Moteur d'animation des pages : révélations au scroll, texte découpé,
- * compteurs, aimantation, inclinaison 3D, parallaxe, défilants.
+ * aimantation, inclinaison 3D, parallaxe.
  * Tout est (ré)initialisé à chaque `astro:page-load` et nettoyé avant le swap.
  */
 
@@ -18,21 +18,10 @@ interface ParallaxItem {
   k: number;
 }
 
-interface MarqueeItem {
-  anim: Animation;
-  dir: number;
-  rate: number;
-}
-
 let parallax: ParallaxItem[] = [];
-let marquees: MarqueeItem[] = [];
 let header: HTMLElement | null = null;
 let progress: HTMLElement | null = null;
 let rafId = 0;
-let lastY = 0;
-let lastT = 0;
-let velocity = 0;
-let dirty = true;
 
 // ------------------------------------------------------------ split text
 function splitWords(el: HTMLElement) {
@@ -69,26 +58,6 @@ function splitWords(el: HTMLElement) {
   el.setAttribute("data-split-ready", "");
 }
 
-// -------------------------------------------------------------- compteur
-function runCount(el: HTMLElement) {
-  const target = Number(el.dataset.count);
-  if (!Number.isFinite(target)) return;
-  if (prefersReducedMotion()) {
-    el.textContent = String(target);
-    return;
-  }
-  const duration = 1900;
-  const t0 = performance.now();
-  const tick = (now: number) => {
-    const p = Math.min(1, (now - t0) / duration);
-    const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-    el.textContent = String(Math.round(target * e));
-    if (p < 1 && el.isConnected) requestAnimationFrame(tick);
-  };
-  el.textContent = "0";
-  requestAnimationFrame(tick);
-}
-
 // --------------------------------------------------------------- reveals
 function initReveals() {
   document.querySelectorAll<HTMLElement>("[data-split]").forEach(splitWords);
@@ -114,11 +83,10 @@ function initReveals() {
   });
 
   const targets = document.querySelectorAll<HTMLElement>(
-    "[data-reveal], [data-split], [data-count]",
+    "[data-reveal], [data-split]",
   );
   const show = (el: HTMLElement) => {
     el.classList.add("is-in");
-    if (el.dataset.count !== undefined) runCount(el);
   };
 
   if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
@@ -190,32 +158,6 @@ function initTilt() {
   });
 }
 
-// ------------------------------------------------------------- défilants
-function initMarquees() {
-  marquees = [];
-  document.querySelectorAll<HTMLElement>("[data-marquee]").forEach((el) => {
-    const track = el.querySelector<HTMLElement>("[data-marquee-track]");
-    if (!track || track.dataset.cloned) return;
-    track.dataset.cloned = "true";
-    for (const child of Array.from(track.children)) {
-      const clone = child.cloneNode(true) as HTMLElement;
-      clone.setAttribute("aria-hidden", "true");
-      track.append(clone);
-    }
-    if (prefersReducedMotion()) return;
-    const seconds = Number(el.dataset.marquee) || 40;
-    const dir = el.dataset.marqueeDir === "-1" ? -1 : 1;
-    const anim = track.animate(
-      dir === 1
-        ? [{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }]
-        : [{ transform: "translateX(-50%)" }, { transform: "translateX(0)" }],
-      { duration: seconds * 1000, iterations: Infinity, easing: "linear" },
-    );
-    marquees.push({ anim, dir, rate: 1 });
-    cleanups.push(() => anim.cancel());
-  });
-}
-
 // -------------------------------------------------------------- parallaxe
 function initParallax() {
   parallax = [];
@@ -228,26 +170,9 @@ function initParallax() {
 }
 
 // ---------------------------------------------------------- boucle scroll
-function loop(now: number) {
-  rafId = requestAnimationFrame(loop);
+function updateScroll() {
+  rafId = 0;
   const y = window.scrollY;
-  const dt = Math.max(0.001, (now - lastT) / 1000);
-  lastT = now;
-  const inst = (y - lastY) / dt;
-  velocity += (inst - velocity) * Math.min(1, dt * 8);
-  if (Math.abs(velocity) < 0.5) velocity = 0;
-  const moved = y !== lastY;
-  lastY = y;
-
-  for (const m of marquees) {
-    const target = Math.max(-7, Math.min(7, 1 + velocity / 260));
-    m.rate += (target - m.rate) * Math.min(1, dt * 5);
-    m.anim.playbackRate = Math.abs(m.rate) < 0.05 ? 0.05 : m.rate;
-  }
-
-  if (!moved && !dirty) return;
-  dirty = false;
-
   if (header) header.toggleAttribute("data-scrolled", y > 24);
 
   if (progress) {
@@ -273,7 +198,6 @@ export function initMotion() {
   initReveals();
   initMagnetic();
   initTilt();
-  initMarquees();
   initParallax();
 
   if (progress) {
@@ -286,17 +210,16 @@ export function initMotion() {
     el.addEventListener("click", toTop);
   }
 
-  dirty = true;
-  lastY = window.scrollY;
-  lastT = performance.now();
-  velocity = 0;
-  cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(loop);
-  const onResize = () => {
-    dirty = true;
+  updateScroll();
+  const schedule = () => {
+    if (!rafId) rafId = requestAnimationFrame(updateScroll);
   };
-  window.addEventListener("resize", onResize);
-  cleanups.push(() => window.removeEventListener("resize", onResize));
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  cleanups.push(() => {
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", schedule);
+  });
 }
 
 export function destroyMotion() {
@@ -304,7 +227,6 @@ export function destroyMotion() {
   for (const fn of cleanups) fn();
   cleanups = [];
   parallax = [];
-  marquees = [];
   header = null;
   progress = null;
 }

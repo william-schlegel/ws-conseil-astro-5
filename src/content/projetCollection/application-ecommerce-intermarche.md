@@ -1,8 +1,8 @@
 ---
-brief: "Développement et améliorations du site eCommerce d'Intermarché"
+brief: "Au sein de l’équipe Client, j’ai piloté le développement des parcours d’inscription et de fidélité du site e-commerce."
 client: "clt-intermarche"
 heroImage: "../../assets/images/intermarche-hero.png"
-heroImageAlt: "Site intermaché, sélection de produits"
+heroImageAlt: "Site Intermarché, sélection de produits"
 name: "Application eCommerce Intermarché"
 running: true
 slug: "application-ecommerce-intermarche"
@@ -23,14 +23,10 @@ links:
   - "lnk-intermarche"
 ---
 
-Lead développeur de la squad Client pour le développement Web du site eCommerce d'intermarché
+Lead développeur de l’équipe Client, j’ai travaillé sur l’inscription des clients, les pages des magasins et le programme de fidélité. Le site utilise Next.js et le cache Varnish.
 
-Mes missions concernent essentiellement toute la partie enrolement des clients, les pages des différents magasins et la fidélité
+## Un prototype pour faire ses courses à la voix
 
-Le site utilise le framework NextJS ainsi que le cache Varnish
+Pendant un hackathon interne de deux jours, j’ai développé un assistant avec Gemini. L’objectif était de passer d’une recette de cuisine à un panier rempli, sans cliquer sur un bouton.
 
-Dans le cadre d'un hackaton interne sur 2 jours, j'ai eu l'occasion de développer un assistant utilisant l'IA Gemini pour remplir automatiquement le panier à partir d'une recette de cuisine et en utilisant sa voix.
-
-L'idée était de passer toutes les étapes jusqu'au panier sans avoir à cliquer sur un bouton.
-
-<iframe width="1024" height="768" src="https://www.youtube.com/embed/IL3NFO7Lm8o?si=M-pQW06j1ATyS6Ts" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe loading="lazy" width="1024" height="768" src="https://www.youtube.com/embed/IL3NFO7Lm8o?si=M-pQW06j1ATyS6Ts" title="Démonstration du panier vocal Intermarché" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

@@ -1,21 +1,36 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import Saas from "../components/svg/saas.astro";
-import Ar from "../components/svg/ar.astro";
-import Innovation from "../components/svg/innovation.astro";
-import Direction from "../components/svg/direction.astro";
 import Technos from "../components/Technos.astro";
-import ScriptTitle from "../components/ScriptTitle.astro";
 import { Image } from "astro:assets";
-import titleImage from "../assets/site/skills.svg";
 import { spiralLayout, spiralPath, type SpiralOptions } from "../lib/spiral";
 
 const skills = (await getCollection("skillCollection")).sort((s1, s2) =>
   s1.data.order > s2.data.order ? 1 : -1,
 );
-const featured = skills.filter((skill) => skill.data.svg);
-const others = skills.filter((skill) => !skill.data.svg);
+const pillars = [
+  {
+    title: "Faire grandir l’équipe",
+    description:
+      "Qui peut prendre le relais sur un sujet critique ? Je repère avec l’équipe les connaissances qui reposent sur une seule personne. On organise le travail en binôme et les revues de code pour les partager.",
+    link: "La création du service R&D de Stimshop",
+    href: "/project/stimshop-wi-us",
+  },
+  {
+    title: "Guider les choix techniques",
+    description:
+      "Quand plusieurs architectures sont possibles, je propose de tester d’abord l’hypothèse la plus risquée. Un prototype permet à l’équipe de confronter ses idées aux besoins des utilisateurs.",
+    link: "La visualisation des sols chez Æxdo",
+    href: "/project/analyse-des-donnees-de-pollution",
+  },
+  {
+    title: "Expérimenter avec l’IA",
+    description:
+      "Je pars d’une difficulté que les développeurs rencontrent souvent. Nous testons un outil sur quelques tâches et examinons ensemble le résultat, y compris le temps passé à vérifier ses réponses.",
+    link: "Les expériences du Lab",
+    href: "/lab",
+  },
+];
 
 const technos = await getCollection("technoCollection");
 const projets = await getCollection("projetCollection");
@@ -44,73 +59,52 @@ const stars = ranked.map((entry, i) => ({ ...entry, ...points[i] }));
 const galaxyIdle = `${technos.length} technos`;
 ---
 
-<Layout title="Compétences" description="Mes domaines de compétence">
+<Layout
+  title="Mon approche · Leadership et ingénierie — WS Conseil"
+  description="Accompagner les développeurs, guider les choix d’architecture et expérimenter avec les agents IA au sein d’une équipe."
+>
   <main>
-    <section class="wrap shead">
-      <p class="mono eyebrow" data-reveal>
-        {skills.length} compétences · {technos.length} technos
-      </p>
-      <div class="shead-title">
-        <h1 data-split style="--d: 0.1s">Mes <em>compétences</em></h1>
-        <ScriptTitle src={titleImage} width={500} class="shead-script" />
-      </div>
+    <section class="wrap approach">
+      <h1>
+        Mon <em>approche</em>
+      </h1>
+      {pillars.map(({ title, description, link, href }, i) => (
+        <article>
+          <div>
+            <p class="mono">0{i + 1}</p>
+            <h2>{title}</h2>
+          </div>
+          <div>
+            <p>{description}</p>
+            <a class="link-arrow" href={href}>
+              {link}{" "}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </div>
+        </article>
+      ))}
     </section>
-
-    <section class="wrap features">
-      <header class="section-head">
-        <h2 data-split>Mes domaines de compétence</h2>
-        <span class="rule" data-reveal="rule"></span>
-      </header>
-      <div class="features-grid">
-        {
-          featured.map((skill, index) => (
-            <article
-              class="feature"
-              data-reveal
-              style={`--d: ${(index % 2) * 140}ms`}
-            >
-              <header class="feature-head">
-                <span class="disc">
-                  <Image src={skill.data.image} alt="" width={96} height={96} />
-                </span>
-                <h3>{skill.data.name}</h3>
-                <span class="mono feature-num">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </header>
-              <div class="feature-art">
-                {skill.data.svg === "saas" && <Saas />}
-                {skill.data.svg === "ar" && <Ar />}
-                {skill.data.svg === "innovation" && <Innovation />}
-                {skill.data.svg === "direction" && <Direction />}
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
     <section class="wrap also">
       <header class="section-head">
-        <h2 data-split>Mais aussi</h2>
+        <h2 data-split>Mes compétences</h2>
         <span class="rule" data-reveal="rule"></span>
       </header>
       <ul class="also-list">
-        {
-          others.map((skill, index) => (
-            <li
-              data-reveal="scale"
-              style={`--d: ${index * 55}ms; --tilt: ${index % 2 ? 2 : -2}deg`}
-            >
-              <span class="also-chip">
-                <span class="disc">
-                  <Image src={skill.data.image} alt="" width={96} height={96} />
-                </span>
-                <span>{skill.data.name}</span>
+        {skills.map((skill, index) => (
+          <li
+            data-reveal="scale"
+            style={`--d: ${index * 55}ms; --tilt: ${index % 2 ? 2 : -2}deg`}
+          >
+            <span class="also-chip">
+              <span class="disc">
+                <Image src={skill.data.image} alt="" width={96} height={96} />
               </span>
-            </li>
-          ))
-        }
+              <span>{skill.data.name}</span>
+            </span>
+          </li>
+        ))}
       </ul>
     </section>
 
@@ -133,30 +127,30 @@ const galaxyIdle = `${technos.length} technos`;
               <path d={spiralPath(spiral)} pathLength="1"></path>
             </svg>
             <ul>
-              {
-                stars.map((star, i) => (
-                  <li
-                    style={`left: ${star.x.toFixed(2)}%; top: ${star.y.toFixed(2)}%; --k: ${(star.count / maxCount).toFixed(2)}; --d: ${300 + i * 45}ms`}
+              {stars.map((star, i) => (
+                <li
+                  style={`left: ${star.x.toFixed(2)}%; top: ${star.y.toFixed(2)}%; --k: ${(star.count / maxCount).toFixed(2)}; --d: ${300 + i * 45}ms`}
+                >
+                  <button
+                    type="button"
+                    class="disc galaxy-star"
+                    data-galaxy-item={`${star.tech.data.name}${star.count > 0 ? ` · ${star.count} projet${star.count > 1 ? "s" : ""}` : ""}`}
+                    aria-label={star.tech.data.name}
                   >
-                    <button
-                      type="button"
-                      class="disc galaxy-star"
-                      data-galaxy-item={`${star.tech.data.name}${star.count > 0 ? ` · ${star.count} projet${star.count > 1 ? "s" : ""}` : ""}`}
-                      aria-label={star.tech.data.name}
-                    >
-                      <Image
-                        src={star.tech.data.image}
-                        alt=""
-                        width={96}
-                        height={96}
-                      />
-                    </button>
-                  </li>
-                ))
-              }
+                    <Image
+                      src={star.tech.data.image}
+                      alt=""
+                      width={96}
+                      height={96}
+                    />
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
-          <p class="galaxy-core mono" data-galaxy-label>{galaxyIdle}</p>
+          <p class="galaxy-core mono" data-galaxy-label>
+            {galaxyIdle}
+          </p>
         </div>
 
         <Technos technos={technos} variant="chips" class="stack-list" />
@@ -166,128 +160,35 @@ const galaxyIdle = `${technos.length} technos`;
 </Layout>
 
 <style>
-  .shead {
-    margin-bottom: clamp(3.5rem, 9vw, 7rem);
+  .approach {
+    margin-bottom: clamp(4rem, 8vw, 8rem);
   }
-
-  .shead-title {
-    position: relative;
-    margin-top: 1.5rem;
+  .approach h1 {
+    margin-block: 1rem clamp(2.5rem, 5vw, 5rem);
+  }
+  .approach article {
     display: grid;
+    gap: 1.5rem 8%;
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-top: 1px solid var(--line-strong);
+    color: #c9dce6;
   }
-
-  .shead-title :global(.shead-script) {
-    justify-self: end;
-    width: min(46vw, 26rem);
-    margin-top: clamp(-3.5rem, -4vw, -1rem);
-    margin-right: clamp(0rem, 10vw, 14rem);
-    rotate: -6deg;
+  .approach h2 {
+    color: var(--foam);
+    margin-top: 0.75rem;
   }
-
-  @media (max-width: 40rem) {
-    .shead-title :global(.shead-script) {
-      margin-top: 0.6rem;
-    }
-  }
-
-  /* ---------------------------------------------------------- expertises */
-  .features {
-    margin-bottom: clamp(4rem, 9vw, 8rem);
-  }
-
-  .features-grid {
-    display: grid;
-    gap: clamp(1.1rem, 2.4vw, 2rem);
-  }
-
-  @media (min-width: 56rem) {
-    .features-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .features-grid > :nth-child(even) {
-      margin-top: 4.5rem;
-      margin-bottom: -4.5rem;
-    }
-
-    .features {
-      padding-bottom: 4.5rem;
-    }
-  }
-
-  .feature {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background:
-      radial-gradient(
-        120% 80% at 50% 115%,
-        rgba(44, 221, 155, 0.14),
-        transparent 60%
-      ),
-      linear-gradient(180deg, rgba(7, 32, 52, 0.86), rgba(3, 15, 27, 0.92));
-    overflow: hidden;
-  }
-
-  .feature::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border: 1px solid rgba(44, 221, 155, 0.7);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-  }
-
-  .feature:hover::after {
-    opacity: 1;
-  }
-
-  .feature-head {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 1rem;
-    padding: clamp(1.1rem, 2vw, 1.6rem);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .feature-head .disc {
-    width: 3.5rem;
-  }
-
-  .feature-head :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .feature-num {
+  .approach .mono {
     color: var(--mint);
   }
-
-  .feature-art {
-    display: grid;
-    place-items: center;
-    height: clamp(15rem, 27vw, 24rem);
-    padding: clamp(1rem, 2.5vw, 2rem);
-    /* halo clair : détache les personnages sombres des illustrations */
-    background: radial-gradient(
-      60% 70% at 50% 55%,
-      rgba(170, 215, 235, 0.2),
-      transparent 72%
-    );
+  .approach a {
+    margin-top: 1rem;
+  }
+  @media (min-width: 52rem) {
+    .approach article {
+      grid-template-columns: 39% 1fr;
+    }
   }
 
-  .feature-art :global(svg) {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* ------------------------------------------------------------ mais aussi */
   .also {
     margin-bottom: clamp(4rem, 9vw, 8rem);
   }

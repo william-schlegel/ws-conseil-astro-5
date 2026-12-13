@@ -1,0 +1,157 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { experiments } from "../lib/lab";
+---
+
+<Layout
+  title="Le Lab · IA et développement logiciel — WS Conseil"
+  description="Trois expériences à mener en équipe pour évaluer les agents IA, du mentorat à la mise en production."
+>
+  <main class="wrap">
+    <header>
+      <p class="mono eyebrow">IA et développement logiciel</p>
+      <h1>
+        Le <em>Lab</em>
+      </h1>
+      <p class="lead">
+        Que gagne vraiment une équipe en confiant une tâche à des agents IA ?
+        Voici trois expériences à mener sur un projet, avec une décision à
+        garder entre les mains de l’équipe et des critères pour évaluer le
+        résultat.
+      </p>
+    </header>
+    <nav aria-label="Expériences">
+      {experiments.map(({ id, topic }, i) => (
+        <a href={`#${id}`}>
+          <span class="mono">0{i + 1}</span> {topic}
+        </a>
+      ))}
+    </nav>
+    {experiments.map(
+      ({ id, topic, method, question, trial, decision, measure }, i) => (
+        <article id={id} tabindex="-1">
+          <div>
+            <p class="mono">
+              0{i + 1} · {topic}
+            </p>
+            <h2 lang="en">{method}</h2>
+            <p class="lead">{question}</p>
+          </div>
+          <dl>
+            <dt>L’expérience</dt>
+            <dd>{trial}</dd>
+            <dt>Le rôle de l’équipe</dt>
+            <dd>{decision}</dd>
+            <dt>Ce qu’on mesure</dt>
+            <dd>{measure}</dd>
+          </dl>
+        </article>
+      ),
+    )}
+    <aside>
+      <div>
+        <p class="mono eyebrow">Prototype · Intermarché</p>
+        <h2>
+          De la recette au panier, <em>à la voix.</em>
+        </h2>
+        <p>
+          Lors d’un hackathon de deux jours, j’ai développé un assistant avec
+          Gemini pour remplir un panier à partir d’une recette dictée.
+        </p>
+        <a href="/project/application-ecommerce-intermarche" class="link-arrow">
+          Voir le projet et la démo{" "}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+      <a class="btn btn--primary" href="/contact">
+        Parlons de votre équipe{" "}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </aside>
+  </main>
+</Layout>
+
+<style>
+  header {
+    max-width: 46rem;
+  }
+  h1,
+  .lead,
+  aside p {
+    margin-block: 1.5rem;
+  }
+  nav,
+  aside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 3rem;
+    align-items: center;
+  }
+  nav {
+    margin-block: 2rem;
+  }
+  nav a {
+    padding-block: 0.6rem;
+  }
+  nav span {
+    margin-right: 0.4rem;
+  }
+  .mono,
+  nav a:hover,
+  dt {
+    color: var(--mint);
+  }
+  article {
+    display: grid;
+    gap: 1.5rem 8%;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    border-top: 1px solid var(--line-strong);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  article:target {
+    border-color: var(--mint);
+  }
+  h2 {
+    margin-top: 1rem;
+  }
+  .lead {
+    margin-bottom: 0;
+  }
+  dd,
+  aside p {
+    color: #c9dce6;
+    max-width: 60ch;
+  }
+  dt {
+    font: 400 1.6rem/1.2 var(--font-display);
+    margin-bottom: 0.65rem;
+  }
+  dd + dt {
+    margin-top: 1.6rem;
+  }
+  aside {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+  }
+  @media (max-width: 35rem) {
+    nav {
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.96rem;
+    }
+    nav span {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+  }
+  @media (min-width: 54rem) {
+    article {
+      grid-template-columns: 39% 1fr;
+    }
+  }
+</style>

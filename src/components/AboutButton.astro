@@ -13,9 +13,9 @@ const { active = false } = Astro.props;
   href="/about"
   class="about-btn"
   aria-current={active ? "page" : undefined}
-  data-magnetic="0.25"
+  aria-label="À propos de William Schlegel"
 >
-  <span class="about-label">About Me</span>
+  <span class="about-label">À propos</span>
   <Image
     src={me}
     alt=""
@@ -41,6 +41,7 @@ const { active = false } = Astro.props;
     font-size: 0.9rem;
     font-weight: 600;
     line-height: 1;
+    white-space: nowrap;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     transition:
@@ -65,5 +66,9 @@ const { active = false } = Astro.props;
 
   .about-btn:hover :global(.about-avatar) {
     scale: 1.12;
+  }
+  @media (max-width: 374px), (min-width: 768px) and (max-width: 840px) {
+    .about-label { display: none; }
+    .about-btn { padding: .3rem; }
   }
 </style>

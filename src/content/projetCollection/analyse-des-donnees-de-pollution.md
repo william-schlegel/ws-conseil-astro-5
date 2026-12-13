@@ -1,5 +1,5 @@
 ---
-brief: "Analyse des données de pollution d'un terrain avec une représentation visuelle claire pour comprendre cette pollution et comment elle évolue en fonction de la profondeur"
+brief: "J’ai conçu l’architecture de la plateforme et développé un outil pour visualiser la pollution des sols à différentes profondeurs."
 client: "clt-aexdo"
 heroImage: "../../assets/images/aexdo-hero.png"
 heroImageAlt: "Diagramme de Voronoi représentant les analyses par filière d'élimination"

@@ -28,6 +28,7 @@ export interface ChartApi {
   travel(dx: number, dy: number): void;
   /** Élément servant d'ancre à la formation de particules de la page. */
   setAnchor(el: HTMLElement | null): void;
+  pulseSpiral(): void;
   /** Souffle radial sur les particules. */
   burst(x: number, y: number, strength?: number): void;
 }
@@ -159,6 +160,7 @@ export function createChart(host: HTMLElement): ChartApi | null {
   let prevCx = 0;
   let prevCy = 0;
   let hasPrevCenter = false;
+  let pulseStart = -Infinity;
   let rot = Math.random() * TAU;
 
   const rand = Math.random;
@@ -417,6 +419,7 @@ export function createChart(host: HTMLElement): ChartApi | null {
     const damp = Math.exp(-dt * 3.4);
     const pullK = snap ? 1 : 1 - Math.exp(-dt * 5.5);
     const activeCount = Math.floor(NM * formShare);
+    const pulseRadius = (t - pulseStart) * 1.25;
     const band = (R / SPIRAL_TURNS) * 0.25;
     const MR = 150;
     const MR2 = MR * MR;
@@ -535,7 +538,9 @@ export function createChart(host: HTMLElement): ChartApi | null {
           ty = cy + Math.sin(th) * rr;
           fa = (1 - smooth(0.86, 1, sN)) * smooth(0.03, 0.2, sN) * 0.95;
           const k = smooth(0.05, 0.95, sN);
-          if (tone[i] > 0.87) {
+          const pulse = pulseRadius > 1.12 ? 0 : 1 - smooth(0, 0.12, Math.abs(sN - pulseRadius));
+          fa *= 1 + pulse * 1.5;
+          if (tone[i] > 0.87 || pulse > 0.4) {
             fr = 44;
             fg = 221;
             fb = 155;
@@ -767,15 +772,22 @@ export function createChart(host: HTMLElement): ChartApi | null {
   let slowFrames = 0;
   let frames = 0;
 
+  // Au repos, limiter la simulation à la fréquence des traînes (30 Hz).
+  let activeUntil = 0;
+  function wake() {
+    activeUntil = performance.now() + 1800;
+  }
+
   function frame(now: number) {
     raf = requestAnimationFrame(frame);
     let dt = (now - last) / 1000;
+    const idle = now > activeUntil;
+    if (dt <= 0 || (idle && dt < HIST_DT - 0.001)) return;
     last = now;
-    if (dt <= 0) return;
     // qualité adaptative : si la machine peine, on allège le canvas
     frames++;
     if (frames > 90) {
-      if (dt > 0.03) slowFrames++;
+      if (dt > (idle ? 0.055 : 0.03)) slowFrames++;
       else if (slowFrames > 0) slowFrames -= 0.25;
       if (slowFrames > 45 && pixelBudget > 0.7e6) {
         pixelBudget *= 0.62;
@@ -816,6 +828,7 @@ export function createChart(host: HTMLElement): ChartApi | null {
       return;
     }
     if (document.hidden) return;
+    wake();
     last = performance.now();
     frames = 0;
     raf = requestAnimationFrame(frame);
@@ -826,6 +839,7 @@ export function createChart(host: HTMLElement): ChartApi | null {
     "pointermove",
     (e) => {
       if (e.pointerType === "touch") return;
+      wake();
       mx = e.clientX;
       my = e.clientY;
       mouseKT = 1;
@@ -843,6 +857,7 @@ export function createChart(host: HTMLElement): ChartApi | null {
     "scroll",
     () => {
       if (reduced) renderStatic();
+      else wake();
     },
     { passive: true },
   );
@@ -858,10 +873,13 @@ export function createChart(host: HTMLElement): ChartApi | null {
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     glReady = false;
+    delete host.dataset.ready;
     cancelAnimationFrame(raf);
   });
   canvas.addEventListener("webglcontextrestored", () => {
     glReady = setupGL();
+    if (!glReady) return;
+    host.dataset.ready = "true";
     start();
   });
 
@@ -876,6 +894,7 @@ export function createChart(host: HTMLElement): ChartApi | null {
   return {
     ping(px, py, amp = 0.7) {
       if (reduced) return;
+      wake();
       if (pings.length >= MAX_PINGS - 1) pings.shift();
       pings.push({
         x: px,
@@ -899,6 +918,7 @@ export function createChart(host: HTMLElement): ChartApi | null {
       sweepOn = false;
     },
     travel(dx, dy) {
+      wake();
       travelTX += dx;
       travelTY += dy;
       if (reduced) renderStatic();
@@ -914,6 +934,11 @@ export function createChart(host: HTMLElement): ChartApi | null {
           Number(el.dataset.formationShare ?? (formType === "spiral" ? 1 : 0.45)) || 1;
       }
       if (reduced) renderStatic();
+    },
+    pulseSpiral() {
+      if (reduced || formType !== "spiral") return;
+      wake();
+      pulseStart = time;
     },
     burst(px, py, strength = 1) {
       if (reduced) return;

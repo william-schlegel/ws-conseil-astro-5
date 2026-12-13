@@ -45,9 +45,9 @@ const running = !project.endDate;
             class="pcard-img"
             data-vt="image"
             src={project.heroImage}
-            alt="Image principale du projet"
+            alt={project.heroImageAlt || project.name}
             widths={[480, 800, 1200]}
-            sizes="(min-width: 1024px) 42vw, 92vw"
+            sizes="(min-width: 1440px) 420px, (min-width: 1200px) 30vw, (min-width: 900px) 44vw, 92vw"
           />
         )
       }

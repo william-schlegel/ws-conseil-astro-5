@@ -61,7 +61,7 @@ const socials = [
   },
   {
     href: "https://www.linkedin.com/in/williamschlegel",
-    title: "Mon profile sur LinkedIn",
+    title: "Mon profil sur LinkedIn",
     label: "LinkedIn",
     viewBox: "0 0 24 24",
     filled: false,
@@ -90,34 +90,25 @@ const socials = [
 ];
 ---
 
-<Layout title="À propos" description="William Schlegel, CEO, CTOaaS & Lead dev">
+<Layout title="William Schlegel · Mon parcours — WS Conseil">
   <main>
     <section class="wrap intro">
       <div class="intro-copy">
-        <h1 data-split style="--d: 0.1s">
-          Mon nom est <em>William Schlegel,</em> CEO, CTOaaS* & Lead dev
-        </h1>
-        <p class="lead intro-sub" data-reveal style="--d: 0.55s">
-          CTO de transition, Lead developer
+        <p class="mono eyebrow">Head of Engineering · Engineering Manager</p>
+        <h1>William <em>Schlegel</em></h1>
+        <p class="lead intro-sub">
+          Ce que j’aime dans le management, c’est voir une équipe prendre des décisions techniques avec de plus en plus d’autonomie.
         </p>
-        <p class="mono" data-reveal style="--d: 0.62s">(*CTO as a Service)</p>
-        <p class="intro-bio" data-reveal style="--d: 0.75s">
-          Passionné par le développement informatique et la gestion de projets
-          numériques, j’ai construit mon parcours autour de la conception de
-          solutions innovantes et de la coordination d’équipes techniques. Fort
-          d’une solide expérience dans divers secteurs, je sais allier rigueur,
-          créativité et sens de l’organisation pour mener à bien des initiatives
-          complexes. Mon approche repose sur une communication efficace,
-          l’amélioration continue et la recherche d’outils pertinents pour
-          optimiser la performance. Curieux de nature, j’apprécie
-          particulièrement d’évoluer au sein d’environnements collaboratifs où
-          l’échange d’idées et le dépassement de soi contribuent à la réussite
-          des objectifs.
+        <p class="intro-bio">
+          En 1998, j’ai fondé Concrete Équipements avec trois associés. Nous développions des logiciels et des automates pour les centrales à béton. Command Alkon a racheté l’entreprise en 2008.
+        </p>
+        <p class="intro-bio">
+          Chez Stimshop, j’ai créé le service de R&amp;D et recruté des développeurs. À l’EFREI, j’ai enseigné le game design. Aujourd’hui, je m’intéresse à la façon dont les agents IA peuvent aider les équipes à apprendre, à tester leurs idées et à livrer des logiciels fiables.
         </p>
         <ul class="socials">
           {
             socials.map((social, i) => (
-              <li data-reveal style={`--d: ${900 + i * 80}ms`}>
+              <li data-reveal style={`--d: ${150 + i * 60}ms`}>
                 <a
                   href={social.href}
                   title={social.title}
@@ -162,7 +153,7 @@ const socials = [
           <path id="portrait-arc" d="M100 100m-91 0a91 91 0 1 1 182 0a91 91 0 1 1-182 0" fill="none"></path>
           <text>
             <textPath href="#portrait-arc">
-              William Schlegel · CEO · CTOaaS · Lead dev · Valmondois (95) ·
+              William Schlegel · Head of Engineering · Valmondois (95) ·
             </textPath>
           </text>
         </svg>
@@ -171,7 +162,7 @@ const socials = [
 
     <section class="wrap parcours">
       <header class="section-head">
-        <h2 data-split>Voici quelques expériences passées significatives</h2>
+        <h2 data-split>Mon parcours</h2>
         <span class="rule" data-reveal="rule"></span>
       </header>
 
@@ -196,7 +187,7 @@ const socials = [
                   <li
                     data-cat={row.exp.data.category.id}
                     data-reveal="fade"
-                    style={`--l: ${row.left.toFixed(2)}%; --w: ${row.width.toFixed(2)}%; --d: ${250 + i * 130}ms`}
+                    style={`--l: ${row.left.toFixed(2)}%; --w: ${row.width.toFixed(2)}%; --d: ${100 + i * 60}ms`}
                   >
                     <a href={`#exp-${row.exp.id}`}>
                       <span
@@ -243,10 +234,9 @@ const socials = [
       </div>
 
       {
-        categories.map((cat, index) => (
+        categories.map((cat) => (
           <ExpByCat
             catId={cat.id}
-            index={index}
             experiences={experiences.filter(
               (exp) => exp.data.category.id === cat.id,
             )}
